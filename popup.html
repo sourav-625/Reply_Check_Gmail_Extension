@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ReplyCheck</title>
+    <style>
+      body { font-family: Arial; width: 250px; padding: 10px; }
+      .pending { color: red; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h3>ReplyCheck</h3>
+    <div id="pendingCount">Checking...</div>
+    <script>
+      chrome.storage.sync.get(["replyNeededList"], (data) => {
+        const list = data.replyNeededList || [];
+        document.getElementById("pendingCount").innerText = 
+          list.length ? list.length + " Replies Pending" : "No pending replies";
+      });
+    </script>
+  </body>
+</html>
